@@ -1,0 +1,7 @@
+# fixture	expected	failure it reproduces
+01-process.json	ok	baseline: compact body, sign last
+02-paid-escaped-slashes.json	ok	slashes in order_id survive as \/ — only a raw-body check passes
+03-duplicate-sign-keys.json	ok	proxy prepended a second sign; the genuine one must still be found
+04-cyrillic-order.json	ok	Cyrillic value, base64 over UTF-8, sign last
+05-fail-null-txid.json	ok	final fail with txid null, sign first
+06-reserialised.json	fail	same payload re-serialised by a parser: pretty-printed, slashes unescaped

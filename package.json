@@ -1,0 +1,54 @@
+{
+  "name": "mcp-heleket-invoice-archive",
+  "version": "1.0.0",
+  "mcpName": "io.github.turnazeynep081/heleket-invoice-mcp",
+  "description": "MCP server — Heleket invoice links without an account, plus webhook signature checks.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "heleket",
+    "heleket-invoice",
+    "invoice",
+    "invoice-without-account",
+    "usdt",
+    "trc20",
+    "webhook-signature",
+    "payment-gateway"
+  ],
+  "license": "MIT",
+  "author": "turnazeynep081",
+  "type": "module",
+  "bin": {
+    "mcp-heleket-invoice-archive": "index.mjs"
+  },
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "server.py",
+    "fixtures/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.mjs",
+    "smoke": "node --check index.mjs && python -c \"import ast,sys;ast.parse(open('server.py',encoding='utf-8').read());print('server.py parses')\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/turnazeynep081/heleket-invoice-mcp.git"
+  },
+  "homepage": "https://github.com/turnazeynep081/heleket-invoice-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/turnazeynep081/heleket-invoice-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

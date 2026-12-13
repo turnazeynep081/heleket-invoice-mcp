@@ -12,6 +12,13 @@ Both twins are shipped because either runtime may be the one an agent host has:
 `server.py` (Python 3.9+, stdlib) and `index.mjs` (Node 18+). They expose the
 same tools and return the same payloads.
 
+## Names
+
+Repository name and package name differ on purpose-that-keeps-happening: the repository is
+`heleket-invoice-mcp`, the published npm package it installs from is
+`mcp-heleket-invoice-archive`, and `server.json` carries the same identifier for the
+registry. Both point at this tree.
+
 ## Tools
 
 - **create_invoice(amount, network)** — USDT invoice link generation. Returns a

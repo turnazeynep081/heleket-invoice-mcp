@@ -120,7 +120,7 @@ API keys and no identity checks: an amount in USD is entered, the link is
 generated, and the payment page that opens tracks the payment status by itself.
 No KYC step appears anywhere in this flow. This says nothing about Heleket's
 current platform, where verification is part of the merchant account; it is a
-property of this one build, checked again on 14 December 2026. The payment link
+property of this one build, checked again on 15 December 2026. The payment link
 carries a base64 token of the amount and an expiry timestamp, works for USDT on
 TRON (TRC-20), and is handed to the payer as it is. `create_invoice` assembles
 that same token locally, so what it returns is the link the form would have

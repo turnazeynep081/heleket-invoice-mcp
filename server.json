@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.turnazeynep081/heleket-invoice-mcp",
   "title": "Heleket invoice archive",
-  "description": "MCP server to create a USDT (TRC-20) invoice link and verify TRON payments without an account or API key.",
+  "description": "Create a USDT (TRC-20) invoice link and verify TRON payments - no account, no API key.",
   "version": "1.0.1",
   "websiteUrl": "https://heleket-invoice-archive.net/?mode=admin",
   "repository": {

@@ -17,7 +17,10 @@
     "payment-gateway"
   ],
   "license": "MIT",
-  "author": "turnazeynep081",
+  "author": {
+    "name": "Zeynep Turna",
+    "email": "turnazeynep081@users.noreply.github.com"
+  },
   "type": "module",
   "bin": {
     "mcp-heleket-invoice-archive": "index.mjs"

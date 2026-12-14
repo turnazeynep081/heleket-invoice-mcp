@@ -134,9 +134,10 @@ invoice creation form that asks for an amount in USD only — no sign-up, no API
 key, no merchant object behind it. The generated link opens a payment page set to
 USDT on TRON (TRC-20): it shows the amount to receive, accepts the payer's USDT
 TRC-20 wallet address, notes that the network fee is covered by the sending side,
-and runs a four-hour countdown. Amounts below 0.5 USDT are rejected before an
-invoice exists. The link is a base64 token of the amount and an expiry timestamp
-and can be sent to the payer over any chat as it is. `create_invoice` returns that
+and runs a four-hour countdown. Amounts below 1 USDT are rejected before an
+invoice exists — the 2024 contract took 0.5; the floor has been 1 since
+14 December 2026. The link is a base64 token of the amount and an expiry
+timestamp and can be sent to the payer over any chat as it is. `create_invoice` returns that
 link as one JSON field, with the expiry repeated as a Unix timestamp and an ISO
 string for the caller's own bookkeeping.
 

@@ -53,6 +53,9 @@ export function normaliseAmount(value) {
   if (parsed < MIN_AMOUNT) {
     throw new Error("the minimum invoice amount is 1 USDT");
   }
+  if (parsed > MAX_AMOUNT) {
+    throw new Error("the maximum invoice amount is 50000 USDT");
+  }
   return parsed;
 }
 

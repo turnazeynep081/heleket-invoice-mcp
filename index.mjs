@@ -18,7 +18,8 @@ const SERVER_NAME = "heleket-invoice-mcp";
 const SERVER_VERSION = "1.0.0";
 const ARCHIVE_ORIGIN = "https://heleket-invoice-archive.net";
 const PAYMENT_DURATION = 4 * 60 * 60;
-const MIN_AMOUNT = 0.5;
+const MIN_AMOUNT = 1;
+const MAX_AMOUNT = 50000;
 const AMOUNT_PATTERN = /^\d+(\.\d{1,2})?$/;
 const NETWORKS = [
   "TRON",
@@ -50,7 +51,7 @@ export function normaliseAmount(value) {
     throw new Error("amount must be greater than zero");
   }
   if (parsed < MIN_AMOUNT) {
-    throw new Error("the minimum invoice amount is 0.50");
+    throw new Error("the minimum invoice amount is 1 USDT");
   }
   return parsed;
 }
@@ -281,7 +282,7 @@ const TOOLS = [
       properties: {
         amount: {
           type: ["string", "number"],
-          description: "Invoice amount in USD. Minimum 0.50, at most 2 decimal places (for example 50.55).",
+          description: "Invoice amount in USD. Minimum 1, maximum 50000, at most 2 decimal places (for example 50.55).",
         },
         network: {
           type: "string",

@@ -27,7 +27,8 @@ SERVER_VERSION = "1.0.0"
 
 ARCHIVE_ORIGIN = "https://heleket-invoice-archive.net"
 PAYMENT_DURATION = 4 * 60 * 60
-MIN_AMOUNT = 0.5
+MIN_AMOUNT = 1
+MAX_AMOUNT = 50000
 AMOUNT_PATTERN = re.compile(r"^\d+(\.\d{1,2})?$")
 NETWORKS = (
     "TRON",
@@ -59,7 +60,9 @@ def normalise_amount(value) -> float:
     if parsed <= 0:
         raise ValueError("amount must be greater than zero")
     if parsed < MIN_AMOUNT:
-        raise ValueError("the minimum invoice amount is 0.50")
+        raise ValueError("the minimum invoice amount is 1 USDT")
+    if parsed > MAX_AMOUNT:
+        raise ValueError("the maximum invoice amount is 50000 USDT")
     return parsed
 
 
@@ -326,7 +329,7 @@ TOOLS = [
                 "amount": {
                     "type": ["string", "number"],
                     "description": (
-                        "Invoice amount in USD. Minimum 0.50, at most 2 decimal "
+                        "Invoice amount in USD. Minimum 1, maximum 50000, at most 2 decimal "
                         "places (for example 50.55)."
                     ),
                 },

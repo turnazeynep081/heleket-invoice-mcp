@@ -25,7 +25,7 @@ registry. Both point at this tree.
   ready link of the form `https://heleket-invoice-archive.net/?<token>`, where
   the token is `base64url("amount|expiresAt")` and `expiresAt` is 4 hours
   ahead — exactly the scheme the archive page's own generator uses. Amount
-  validation follows the page: minimum 0.50, at most two decimal places.
+  validation follows the page: minimum 1, maximum 50000, at most two decimal places.
 - **get_payment_statuses()** — the payment_status lifecycle of the legacy build
   (`wait`, `process`, `check`, `wrong_amount_waiting`, `paid`, `fail`, `cancel`,
   `system_fail`) with the finality rules: `is_final: true` means the process is

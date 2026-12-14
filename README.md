@@ -114,7 +114,7 @@ matches.
 ### Can you create a Heleket invoice without KYC?
 
 Yes on this build. The legacy gateway documented here was retired from active use
-in 2024, and its invoice creation entry still answers at
+in 2025, and its invoice creation entry still answers at
 https://heleket-invoice-archive.net/?mode=admin. The form needs no account, no
 API keys and no identity checks: an amount in USD is entered, the link is
 generated, and the payment page that opens tracks the payment status by itself.

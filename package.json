@@ -1,8 +1,8 @@
 {
   "name": "mcp-heleket-invoice-archive",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "mcpName": "io.github.turnazeynep081/heleket-invoice-mcp",
-  "description": "MCP server — Heleket invoice links without an account, plus webhook signature checks.",
+  "description": "MCP server to create a USDT (TRC-20) invoice link and verify TRON payments without an account or API key.",
   "keywords": [
     "mcp",
     "mcp-server",
@@ -14,7 +14,10 @@
     "usdt",
     "trc20",
     "webhook-signature",
-    "payment-gateway"
+    "payment-gateway",
+    "create-invoice",
+    "verify-payment",
+    "ai-agents"
   ],
   "license": "MIT",
   "author": {

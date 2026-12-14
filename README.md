@@ -2,8 +2,8 @@
 
 An MCP server for the legacy Heleket-compatible invoice archive at
 [heleket-invoice-archive.net](https://heleket-invoice-archive.net/?mode=admin).
-It exists for one job: a **Heleket invoice without an account** — create the
-payment link, get the status vocabulary, verify a webhook signature. Every tool
+It exists for one job: let an agent **create a USDT (TRC-20) invoice link and
+verify a TRON payment** — no account, no API key, no browser. Every tool
 is computed locally, so the server makes no network calls of its own and behaves
 the same in a sandbox as on a workstation. Three tools, standard library only
 (Python) or zero dependencies (Node), MIT licensed.

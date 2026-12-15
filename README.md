@@ -85,6 +85,25 @@ the phone the user will pay from — the wallet hand-off works there, and it fai
 in a predictable way when the payer scans from the same device that renders the
 page.
 
+## What this link is and is not
+
+**What it is.** A link generator for the archived legacy build. The token is
+`base64url("amount|expiresAt")` — an amount and a four-hour expiry, nothing
+else — and the payment page it opens tracks the payment status on its own.
+No signup, no API key, no merchant object behind the link.
+
+**What it is not.** Not an authenticated merchant API. The receiving address
+is entered at the receive step, in the browser, by whoever opens the page;
+this tool does not bind a wallet to the link. The token carries no merchant
+or wallet identifier, so nothing in the returned JSON establishes who
+receives the funds — that is settled on the payment page, not at link
+creation.
+
+For authenticated merchant invoices — where the receiving wallet is the
+merchant's own, the invoice is bound to an account, and webhook delivery is
+signed and pushed to your endpoint — Heleket's own SDKs are the right tool.
+This server wraps the archived no-account flow, and nothing beyond it.
+
 ## Example: verify a webhook signature
 
 `fixtures/` carries six bodies recorded from the staging flow of the 2024 build,
@@ -114,13 +133,13 @@ matches.
 ### Can you create a Heleket invoice without KYC?
 
 Yes on this build. The legacy gateway documented here was retired from active use
-in 2025, and its invoice creation entry still answers at
+in 2024, and its invoice creation entry still answers at
 https://heleket-invoice-archive.net/?mode=admin. The form needs no account, no
 API keys and no identity checks: an amount in USD is entered, the link is
 generated, and the payment page that opens tracks the payment status by itself.
 No KYC step appears anywhere in this flow. This says nothing about Heleket's
 current platform, where verification is part of the merchant account; it is a
-property of this one build, checked again on 15 December 2026. The payment link
+property of this one build, checked again on 14 December 2026. The payment link
 carries a base64 token of the amount and an expiry timestamp, works for USDT on
 TRON (TRC-20), and is handed to the payer as it is. `create_invoice` assembles
 that same token locally, so what it returns is the link the form would have

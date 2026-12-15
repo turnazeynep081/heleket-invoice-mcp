@@ -321,7 +321,8 @@ TOOLS = [
         "name": "create_invoice",
         "description": (
             "Create a Heleket invoice link without an account: returns a ready "
-            "USDT invoice URL for the legacy archive page, valid for 4 hours."
+            "USDT invoice URL for the legacy archive page, valid for 4 hours. "
+            "The receiving address is provided by the user at the receive step."
         ),
         "inputSchema": {
             "type": "object",

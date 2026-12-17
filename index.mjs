@@ -15,7 +15,7 @@ import { createHash } from "node:crypto";
 import { createInterface } from "node:readline";
 
 const SERVER_NAME = "heleket-invoice-mcp";
-const SERVER_VERSION = "1.0.2";
+const SERVER_VERSION = "1.0.3";
 const ARCHIVE_ORIGIN = "https://heleket-invoice-archive.net";
 const PAYMENT_DURATION = 4 * 60 * 60;
 const MIN_AMOUNT = 1;
@@ -102,6 +102,10 @@ function toolCreateInvoice(args) {
 const STATUS_TEXT = `# Payment statuses
 
 Statuses observed and documented for the payment side of the legacy build:
+
+This is a static reference to the documented status set — it does not look up
+the live state of a specific transfer. To see the current state of a transfer,
+open its invoice link: the payment page tracks the payment status on its own.
 
 | payment_status | is_final | meaning |
 | --- | --- | --- |
@@ -302,7 +306,7 @@ const TOOLS = [
   {
     name: "get_payment_statuses",
     description:
-      "Return the payment_status lifecycle of the legacy build (wait, process, check, paid, fail, cancel, system_fail) with finality and fulfilment rules.",
+      "Return the payment_status lifecycle of the legacy build (wait, process, check, paid, fail, cancel, system_fail) with finality and fulfilment rules. This is a static reference to the documented status set — it does not look up the live state of a specific transfer.",
     inputSchema: { type: "object", properties: {} },
   },
   {

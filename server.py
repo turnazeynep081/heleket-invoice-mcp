@@ -23,7 +23,7 @@ import time
 
 PROTOCOL_VERSION = "2025-06-18"
 SERVER_NAME = "heleket-invoice-mcp"
-SERVER_VERSION = "1.0.2"
+SERVER_VERSION = "1.0.3"
 
 ARCHIVE_ORIGIN = "https://heleket-invoice-archive.net"
 PAYMENT_DURATION = 4 * 60 * 60
@@ -135,6 +135,10 @@ STATUS_ROWS = (
 STATUS_TEXT = """# Payment statuses
 
 Statuses observed and documented for the payment side of the legacy build:
+
+This is a static reference to the documented status set — it does not look up
+the live state of a specific transfer. To see the current state of a transfer,
+open its invoice link: the payment page tracks the payment status on its own.
 
 | payment_status | is_final | meaning |
 | --- | --- | --- |
@@ -354,7 +358,9 @@ TOOLS = [
         "description": (
             "Return the payment_status lifecycle of the legacy build (wait, "
             "process, check, paid, fail, cancel, system_fail) with finality "
-            "and fulfilment rules."
+            "and fulfilment rules. This is a static reference to the "
+            "documented status set — it does not look up the live state of a "
+            "specific transfer."
         ),
         "inputSchema": {"type": "object", "properties": {}},
     },

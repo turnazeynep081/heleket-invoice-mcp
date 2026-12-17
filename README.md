@@ -26,11 +26,13 @@ registry. Both point at this tree.
   the token is `base64url("amount|expiresAt")` and `expiresAt` is 4 hours
   ahead — exactly the scheme the archive page's own generator uses. Amount
   validation follows the page: minimum 1, maximum 50000, at most two decimal places.
-- **get_payment_statuses()** — the payment_status lifecycle of the legacy build
-  (`wait`, `process`, `check`, `wrong_amount_waiting`, `paid`, `fail`, `cancel`,
-  `system_fail`) with the finality rules: `is_final: true` means the process is
-  over, not that it succeeded; fulfilment belongs on `payment_status == "paid"`
-  together with `is_final: true`.
+- **get_payment_statuses()** — reference tool: the payment_status lifecycle of
+  the legacy build (`wait`, `process`, `check`, `wrong_amount_waiting`, `paid`,
+  `fail`, `cancel`, `system_fail`) with the finality rules: `is_final: true`
+  means the process is over, not that it succeeded; fulfilment belongs on
+  `payment_status == "paid"` together with `is_final: true`. This is a static
+  reference to the documented status set — it does not look up the live state
+  of a specific transfer.
 - **verify_webhook_signature(body, api_key)** — `md5(base64(body) + api_key)`
   over the raw request body, byte-exact: escaped slashes stay escaped, key order
   stays as sent, duplicate top-level `sign` keys are all removed before the

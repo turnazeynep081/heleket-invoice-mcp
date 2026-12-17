@@ -3,7 +3,7 @@
   "name": "io.github.turnazeynep081/heleket-invoice-mcp",
   "title": "Heleket invoice archive",
   "description": "Create a USDT (TRC-20) invoice link and verify TRON payments - no account, no API key.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "websiteUrl": "https://heleket-invoice-archive.net/?mode=admin",
   "repository": {
     "url": "https://github.com/turnazeynep081/heleket-invoice-mcp",

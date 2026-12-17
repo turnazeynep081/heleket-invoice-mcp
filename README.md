@@ -12,6 +12,28 @@ Both twins are shipped because either runtime may be the one an agent host has:
 `server.py` (Python 3.9+, stdlib) and `index.mjs` (Node 18+). They expose the
 same tools and return the same payloads.
 
+## Use it now
+
+1. Register the server in your MCP client (Claude Code, Cursor, VS Code,
+   Claude Desktop):
+
+   ```
+   claude mcp add heleket-invoice-mcp -- npx -y mcp-heleket-invoice-archive
+   ```
+
+   or add the `Registration` block below to your client's config.
+2. Call **create_invoice** with an amount and a network — the tool returns the
+   complete payment link, ready to hand over:
+
+   ```json
+   {"name": "create_invoice", "arguments": {"amount": "25", "network": "TRON"}}
+   ```
+
+3. Send the payment link to the phone the user will pay from.
+
+No account, no API key, no KYC step is involved; the tool runs locally and
+returns the link directly. The example below shows a verbatim tool response.
+
 ## Names
 
 Repository name and package name differ on purpose-that-keeps-happening: the repository is

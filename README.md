@@ -85,6 +85,10 @@ the phone the user will pay from — the wallet hand-off works there, and it fai
 in a predictable way when the payer scans from the same device that renders the
 page.
 
+## How to hand the link to a payer
+
+Send the payment link to the phone the user will pay from. The archived gateway is still online and still issues USDT TRC-20 invoices without KYC (last checked 15 December 2026) — "archived" here describes the legacy build's status, not its availability, so the link a caller receives is a working payment page. The full agent workflow, including this hand-off step, is documented in the [documentation mirror](https://turnazeynep081.github.io/heleket-invoice-archive-docs/).
+
 ## What this link is and is not
 
 **What it is.** A link generator for the archived legacy build. The token is

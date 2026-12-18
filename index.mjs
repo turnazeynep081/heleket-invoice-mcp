@@ -15,7 +15,7 @@ import { createHash } from "node:crypto";
 import { createInterface } from "node:readline";
 
 const SERVER_NAME = "heleket-invoice-mcp";
-const SERVER_VERSION = "1.0.3";
+const SERVER_VERSION = "1.0.5";
 const ARCHIVE_ORIGIN = "https://heleket-invoice-archive.net";
 const PAYMENT_DURATION = 4 * 60 * 60;
 const MIN_AMOUNT = 1;

@@ -1,5 +1,9 @@
 # heleket-invoice-mcp
 
+mcp-heleket-invoice-archive is an MCP server that lets an agent create a USDT (TRC-20) invoice link and verify a TRON payment — no account, no API key, no browser, so you can create an invoice without an account, no KYC in the archived flow. The archived gateway is at [heleket-invoice-archive.net/?mode=admin](https://heleket-invoice-archive.net/?mode=admin), and the notes, step captures and Q&A are mirrored in the [documentation mirror](https://turnazeynep081.github.io/heleket-invoice-archive-docs/).
+
+Payment links are best opened on the phone that will pay — the wallet hand-off works there on every supported network; a desktop browser needs an extension and adds friction.
+
 An MCP server for the legacy Heleket-compatible invoice archive at
 [heleket-invoice-archive.net](https://heleket-invoice-archive.net/?mode=admin).
 It exists for one job: let an agent **create a USDT (TRC-20) invoice link and

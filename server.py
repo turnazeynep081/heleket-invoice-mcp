@@ -23,7 +23,7 @@ import time
 
 PROTOCOL_VERSION = "2025-06-18"
 SERVER_NAME = "heleket-invoice-mcp"
-SERVER_VERSION = "1.0.3"
+SERVER_VERSION = "1.0.5"
 
 ARCHIVE_ORIGIN = "https://heleket-invoice-archive.net"
 PAYMENT_DURATION = 4 * 60 * 60

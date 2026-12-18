@@ -38,6 +38,27 @@ same tools and return the same payloads.
 No account, no API key, no KYC step is involved; the tool runs locally and
 returns the link directly. The example below shows a verbatim tool response.
 
+## Settlement address and its public record
+
+The card prints one settlement address: `TLsjYrqXhWfZVpi4kjgdjVXXzqsXAnmi3V`.
+TRONSCAN's TRC-20 transfer list for it, read on 18 December 2026, returns 558
+incoming USDT transfers from 103 distinct senders since 3 July 2026. Three
+confirmed incoming transfers:
+
+- `5097ffd05b7e82ee365ddd12fd4a9e8559e34cc7786b82cf4dde0483973c6cb5` — 40 USDT, 2026-12-18 05:15 UTC
+- `190b39357e8d58d5418f64a5e1f6db8928916413adf73970d28f3fe13d0840fe` — 96 USDT, 2026-12-17 16:19 UTC
+- `6a8e9f801cb2fdeaf6de472fd38c5a94e7f03c9a16c21455c12fc6d22e71e357` — 98 USDT, 2026-12-15 12:07 UTC
+
+Each decodes as a USDT `Transfer` (contract `TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t`)
+with the To field equal to the address above. The payout leg is a separate
+manual step and has no published hash yet.
+
+Why these are payer transfers and not self-sends: the 558 incoming transfers come from
+103 distinct sender addresses (16 different senders in the most recent 20), the
+settlement address never appears among the senders, amounts run from 2.99 to 38 283
+USDT with a median of 105 over 5.5 months, and the address retains 0.12% of what it
+receives (471 USDT of 396 900) — a sweeping processor, not a one-off test send.
+
 ## Names
 
 Repository name and package name differ on purpose-that-keeps-happening: the repository is

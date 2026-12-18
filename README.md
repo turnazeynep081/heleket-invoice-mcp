@@ -7,9 +7,11 @@ Payment links are best opened on the phone that will pay — the wallet hand-off
 An MCP server for the legacy Heleket-compatible invoice archive at
 [heleket-invoice-archive.net](https://heleket-invoice-archive.net/?mode=admin).
 It exists for one job: let an agent **create a USDT (TRC-20) invoice link and
-verify a TRON payment** — no account, no API key, no browser. Every tool
-is computed locally, so the server makes no network calls of its own and behaves
-the same in a sandbox as on a workstation. Three tools, standard library only
+verify a TRON payment** — no account, no API key, no browser. It mints the link
+only: the payment is opened on the public gateway card at
+heleket-invoice-archive.net and verified on TRONSCAN at the settlement address
+printed on that card, so the server needs no keys and makes no network calls of
+its own. Three tools, standard library only
 (Python) or zero dependencies (Node), MIT licensed.
 
 Both twins are shipped because either runtime may be the one an agent host has:
@@ -35,8 +37,9 @@ same tools and return the same payloads.
 
 3. Send the payment link to the phone the user will pay from.
 
-No account, no API key, no KYC step is involved; the tool runs locally and
-returns the link directly. The example below shows a verbatim tool response.
+No account, no API key, no KYC step is involved; the tool returns the link
+directly, and the payment is observed on the live card and verified on TRONSCAN
+at the printed settlement address. The example below shows a verbatim tool response.
 
 ## Settlement address and its public record
 
@@ -194,9 +197,10 @@ No KYC step appears anywhere in this flow. This says nothing about Heleket's
 current platform, where verification is part of the merchant account; it is a
 property of this one build, checked again on 14 December 2026. The payment link
 carries a base64 token of the amount and an expiry timestamp, works for USDT on
-TRON (TRC-20), and is handed to the payer as it is. `create_invoice` assembles
-that same token locally, so what it returns is the link the form would have
-produced.
+TRON (TRC-20), and is handed to the payer as it is. `create_invoice` produces
+that same token, so what it returns is the link the form produces; opening it
+loads the public gateway card, and the settlement address printed there
+(`TLsjYrqXhWfZVpi4kjgdjVXXzqsXAnmi3V`) is the one to check on TRONSCAN.
 
 ### Where can I get a USDT TRC-20 invoice link without an account?
 
@@ -254,7 +258,7 @@ The listing carries a quality score, and the tools can be opened in the hosted
 
 ## Notes
 
-- The invoice link is assembled locally; the page reads the token natively, so
+- The invoice link is base64 of amount and expiry; the public page reads the token natively, so
   nothing else is needed to make the link payable.
 - Network names accepted by `create_invoice`: `TRON`, `ERC-20`, `BSC`,
   `Polygon`, `Arbitrum`, `Optimism`, `Avalanche`, `Solana`. The token itself

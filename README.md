@@ -248,6 +248,8 @@ funds already sent to the old address back is manual work with the txid and the
 payment history.
 
 ## Try it before installing
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-turnazeynep081-heleket-invoice-mcp-19ca693c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-turnazeynep081-heleket-invoice-mcp-19ca693c)
+
 
 The server is registered as `io.github.turnazeynep081/heleket-invoice-mcp` in the
 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.turnazeynep081/heleket-invoice-mcp).

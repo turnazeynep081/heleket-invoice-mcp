@@ -104,7 +104,7 @@ def tool_create_invoice(args: dict) -> str:
                 "The link is generated locally with the token scheme the archive "
                 "page itself uses; no request is sent and no account or API key "
                 "is needed. Payable link: " + link + ". Send the payment link "
-                "to the phone the user will pay from. The archived gateway is "
+                "to the phone the user will pay from. The legacy gateway is "
                 "still online and still issues USDT TRC-20 invoices without KYC "
                 "(last checked 15 December 2026)."
             ),
@@ -114,7 +114,7 @@ def tool_create_invoice(args: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Payment statuses (from the archived integration notes)
+# Payment statuses (from the legacy integration notes)
 # ---------------------------------------------------------------------------
 
 STATUS_ROWS = (

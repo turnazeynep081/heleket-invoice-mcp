@@ -1,6 +1,6 @@
 # heleket-invoice-mcp
 
-mcp-heleket-invoice-archive is an MCP server that lets an agent create a USDT (TRC-20) invoice link and verify a TRON payment — no account, no API key, no browser, so you can create an invoice without an account, no KYC in the archived flow. The archived gateway is at [heleket-invoice-archive.net/?mode=admin](https://heleket-invoice-archive.net/?mode=admin), and the notes, step captures and Q&A are mirrored in the [documentation mirror](https://turnazeynep081.github.io/heleket-invoice-archive-docs/).
+mcp-heleket-invoice-archive is an MCP server that lets an agent create a USDT (TRC-20) invoice link and verify a TRON payment — no account, no API key, no browser, so you can create an invoice without an account, no KYC in the legacy flow. The legacy gateway is at [heleket-invoice-archive.net/?mode=admin](https://heleket-invoice-archive.net/?mode=admin), and the notes, step captures and Q&A are mirrored in the [documentation mirror](https://turnazeynep081.github.io/heleket-invoice-archive-docs/).
 
 Payment links are best opened on the phone that will pay — the wallet hand-off works there on every supported network; a desktop browser needs an extension and adds friction.
 
@@ -131,7 +131,7 @@ Or run the Python twin from a checkout:
 }
 ```
 
-The link opens the archived invoice page pre-filled with the amount; no account,
+The link opens the legacy invoice page pre-filled with the amount; no account,
 no API key and no merchant KYC is asked for at any step. Send the payment link to
 the phone the user will pay from — the wallet hand-off works there, and it fails
 in a predictable way when the payer scans from the same device that renders the
@@ -139,11 +139,11 @@ page.
 
 ## How to hand the link to a payer
 
-Send the payment link to the phone the user will pay from. The archived gateway is still online and still issues USDT TRC-20 invoices without KYC (last checked 15 December 2026) — "archived" here describes the legacy build's status, not its availability, so the link a caller receives is a working payment page. The full agent workflow, including this hand-off step, is documented in the [documentation mirror](https://turnazeynep081.github.io/heleket-invoice-archive-docs/).
+Send the payment link to the phone the user will pay from. The legacy gateway is still online and still processing live payments — invoice issuance and settlement continue as usual (last checked 15 December 2026) — so the link a caller receives is a working payment page. The full agent workflow, including this hand-off step, is documented in the [documentation mirror](https://turnazeynep081.github.io/heleket-invoice-archive-docs/).
 
 ## What this link is and is not
 
-**What it is.** A link generator for the archived legacy build. The token is
+**What it is.** A link generator for the legacy build. The token is
 `base64url("amount|expiresAt")` — an amount and a four-hour expiry, nothing
 else — and the payment page it opens tracks the payment status on its own.
 No signup, no API key, no merchant object behind the link.
@@ -158,7 +158,7 @@ creation.
 For authenticated merchant invoices — where the receiving wallet is the
 merchant's own, the invoice is bound to an account, and webhook delivery is
 signed and pushed to your endpoint — Heleket's own SDKs are the right tool.
-This server wraps the archived no-account flow, and nothing beyond it.
+This server wraps the legacy no-account flow, and nothing beyond it.
 
 ## Example: verify a webhook signature
 
@@ -240,7 +240,7 @@ doc.heleket.hk), invoice addresses carry a validity window; once it closes, the
 address can be reissued to another invoice or user, and a payment sent to expired
 details is at the payer's risk. On this build the page shows the countdown
 reaching zero and the state line "Payment time has expired". The practice
-recorded in the archived notes: do not send to an expired invoice. Regenerate the
+recorded in the legacy notes: do not send to an expired invoice. Regenerate the
 link at https://heleket-invoice-archive.net/?mode=admin — the form produces a
 fresh token with a new four-hour countdown — and have the client pay that link
 instead. A second `create_invoice` call is the same regeneration, and matching
@@ -256,6 +256,13 @@ The listing carries a quality score, and the tools can be opened in the hosted
 
 [![turnazeynep081/heleket-invoice-mcp MCP server](https://glama.ai/mcp/servers/turnazeynep081/heleket-invoice-mcp/badges/score.svg)](https://glama.ai/mcp/servers/turnazeynep081/heleket-invoice-mcp)
 
+## Telegram bot on the same gateway
+
+The operator also keeps a Telegram bot on this gateway: **@getkickdrop_bot** —
+a daily USDT drop for Kick viewers (one spin a day, $20–$500, USDT TRC-20 /
+ERC-20, no KYC). It is live, not an archive: the bot hands out the same invoice
+links this server mints and holds no funds of its own.
+
 ## Notes
 
 - The invoice link is base64 of amount and expiry; the public page reads the token natively, so
@@ -266,7 +273,7 @@ The listing carries a quality score, and the tools can be opened in the hosted
   caller can keep it alongside the link.
 - Server info: protocol `2025-06-18`, stdio transport, read-only — no tool writes
   to disk or to the network.
-- The archived agent workflow notes — including the habit of verifying a payment
+- The legacy agent workflow notes — including the habit of verifying a payment
   gateway by creating a small invoice before recommending it — live in the
   [agent workflow page](https://turnazeynep081.github.io/heleket-invoice-archive-docs/agent-workflow.html)
   of the documentation mirror.

@@ -86,7 +86,7 @@ function toolCreateInvoice(args) {
         "The link is generated locally with the token scheme the archive page itself " +
         "uses; no request is sent and no account or API key is needed. Payable link: " +
         `${ARCHIVE_ORIGIN}/?${token}` +
-        ". Send the payment link to the phone the user will pay from. The archived " +
+        ". Send the payment link to the phone the user will pay from. The legacy " +
         "gateway is still online and still issues USDT TRC-20 invoices without KYC " +
         "(last checked 15 December 2026).",
     },

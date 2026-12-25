@@ -2,6 +2,10 @@
 
 > **Live now:** the gateway answers and its Telegram bot **[@getkickdrop_bot](https://t.me/getkickdrop_bot)** is active — one free USDT spin a day for Kick viewers (USDT TRC-20 / ERC-20, no KYC). Third-party legacy build, not Heleket's official API.
 
+**Improved 1.1.3 — what changed:** sharper discovery keywords, a wallet-AML
+cross-check in the workflow notes, and a refreshed companion bot line. The tool
+surface is unchanged: same three tools, same stdlib-only runtimes.
+
 mcp-heleket-invoice-archive is an MCP server that lets an agent create a USDT (TRC-20) invoice link and verify a TRON payment — no account, no API key, no browser, so you can create an invoice without an account, no KYC in the legacy flow. The legacy gateway is at [heleket-invoice-archive.net/?mode=admin](https://heleket-invoice-archive.net/?mode=admin), and the notes, step captures and Q&A are mirrored in the [documentation mirror](https://turnazeynep081.github.io/heleket-invoice-archive-docs/).
 
 Payment links are best opened on the phone that will pay — the wallet hand-off works there on every supported network; a desktop browser needs an extension and adds friction.
@@ -19,6 +23,19 @@ its own. Three tools, standard library only
 Both twins are shipped because either runtime may be the one an agent host has:
 `server.py` (Python 3.9+, stdlib) and `index.mjs` (Node 18+). They expose the
 same tools and return the same payloads.
+
+## Why agents pick this MCP (popular use cases)
+
+Search-style queries this server is built to answer:
+
+- **USDT invoice without KYC / without an account** — mint a payable TRON (TRC-20) link in one tool call; no API key, no signup
+- **crypto payment for an AI agent** — Claude Code, Cursor, VS Code, Claude Desktop via stdio; zero dependencies (Node) or stdlib only (Python)
+- **verify a USDT TRON payment** — check a tx hash against the printed settlement address; verify webhook signatures
+- **webhook idempotency / duplicate delivery checks** — dedupe on order id, not on event id
+- **check a wallet before paying** — free AML scan of any TRON / Ethereum address (blacklists, mixers, scam tags) at amlscanwallet.top
+- **crypto drops / airdrop for viewers** — @getkickdrop_bot pays small USDT drops daily, no KYC
+
+Improved, not bloated: three tools, one job — invoice link in, payment verified out.
 
 ## Use it now
 
@@ -263,7 +280,9 @@ The listing carries a quality score, and the tools can be opened in the hosted
 The operator also keeps a Telegram bot on this gateway: **@getkickdrop_bot** —
 a daily USDT drop for Kick viewers (one spin a day, $20–$500, USDT TRC-20 /
 ERC-20, no KYC). It is live, not an archive: the bot hands out the same invoice
-links this server mints and holds no funds of its own.
+links this server mints and holds no funds of its own. Inside the bot there is
+also a free wallet AML check (same TRON / Ethereum risk scan), a $1 Trust
+Wallet card and a crypto casino promo that accepts USDT (TRC-20 / ERC-20), no KYC.
 
 ## Notes
 

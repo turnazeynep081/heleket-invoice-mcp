@@ -286,7 +286,7 @@ const TOOLS = [
   {
     name: "create_invoice",
     description:
-      "Create a Heleket invoice link without an account: returns a ready USDT invoice URL for the legacy archive page, valid for 4 hours. The receiving address is provided by the user at the receive step.",
+      "Create a Heleket invoice link without an account: returns a ready USDT invoice URL for the legacy archive page, valid for 4 hours. Amount range 1 to 50000 USD (minimum 1, maximum 50000). The receiving address is provided by the user at the receive step.",
     inputSchema: {
       type: "object",
       properties: {
@@ -306,7 +306,7 @@ const TOOLS = [
   {
     name: "get_payment_statuses",
     description:
-      "Return the payment_status lifecycle of the legacy build (wait, process, check, paid, fail, cancel, system_fail) with finality and fulfilment rules. This is a static reference to the documented status set — it does not look up the live state of a specific transfer.",
+      "Return the payment_status lifecycle of the legacy build (wait, process, check, wrong_amount_waiting, paid, fail, cancel, system_fail) with finality and fulfilment rules. This is a static reference to the documented status set — it does not look up the live state of a specific transfer.",
     inputSchema: { type: "object", properties: {} },
   },
   {

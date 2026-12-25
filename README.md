@@ -94,7 +94,9 @@ registry. Both point at this tree.
   ready link of the form `https://heleket-invoice-archive.net/?<token>`, where
   the token is `base64url("amount|expiresAt")` and `expiresAt` is 4 hours
   ahead — exactly the scheme the archive page's own generator uses. Amount
-  validation follows the page: minimum 1, maximum 50000, at most two decimal places.
+  validation follows the page: **minimum 1 USDT, maximum 50000 USDT**, at most
+  two decimal places. The tool schema, the error messages and the constants in
+  `index.mjs` (`MIN_AMOUNT`/`MAX_AMOUNT`) and `server.py` state the same bounds.
 - **get_payment_statuses()** — reference tool: the payment_status lifecycle of
   the legacy build (`wait`, `process`, `check`, `wrong_amount_waiting`, `paid`,
   `fail`, `cancel`, `system_fail`) with the finality rules: `is_final: true`
@@ -229,9 +231,9 @@ invoice creation form that asks for an amount in USD only — no sign-up, no API
 key, no merchant object behind it. The generated link opens a payment page set to
 USDT on TRON (TRC-20): it shows the amount to receive, accepts the payer's USDT
 TRC-20 wallet address, notes that the network fee is covered by the sending side,
-and runs a four-hour countdown. Amounts below 1 USDT are rejected before an
-invoice exists — the 2024 contract took 0.5; the floor has been 1 since
-14 December 2026. The link is a base64 token of the amount and an expiry
+and runs a four-hour countdown. Amounts below 1 USDT or above 50000 USDT are
+rejected before an invoice exists — the same bounds the `create_invoice` tool
+schema declares (minimum 1, maximum 50000). The link is a base64 token of the amount and an expiry
 timestamp and can be sent to the payer over any chat as it is. `create_invoice` returns that
 link as one JSON field, with the expiry repeated as a Unix timestamp and an ISO
 string for the caller's own bookkeeping.
@@ -302,6 +304,17 @@ Wallet card and a crypto casino promo that accepts USDT (TRC-20 / ERC-20), no KY
   [archive schema gist](https://gist.github.com/turnazeynep081/11e8f3add691d0b60ff23758adfe588d);
   releases of the source dataset are on the
   [repository releases page](https://github.com/turnazeynep081/heleket-invoice-archive/releases).
+
+## Related tools
+
+- [crypto-mcp-list](https://github.com/turnazeynep081/crypto-mcp-list) — the full
+  index of USDT / crypto MCP servers in this family: wallet AML check, wallet
+  risk, address validation, transaction check, TRON balances, fee calculator,
+  payment links, token check, airdrops, wallet cards. All stdio, Node 18+, MIT,
+  one-line install, no account or API key.
+- [mcp-usdt-invoice](https://github.com/turnazeynep081/mcp-usdt-invoice) — the
+  account-free USDT invoice generator with network and amount validation, the
+  sibling of this server when the invoice link has to be minted locally.
 
 ## Source
 

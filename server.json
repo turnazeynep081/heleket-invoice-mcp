@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.turnazeynep081/heleket-invoice-mcp",
-  "title": "Heleket invoice archive — improved USDT invoice MCP",
-  "description": "USDT invoice MCP, improved: no-KYC TRC-20 links, webhook checks, wallet AML; bot @getkickdrop_bot",
-  "version": "1.1.3",
+  "title": "Heleket invoice archive - USDT invoice MCP",
+  "description": "USDT invoice MCP: no-KYC TRC-20 links on the recorded build v2.4.1 (1187), webhook checks, wallet AML; bot @getkickdrop_bot",
+  "version": "1.1.4",
   "websiteUrl": "https://heleket-invoice-archive.net/?mode=admin",
   "repository": {
     "url": "https://github.com/turnazeynep081/heleket-invoice-mcp",
@@ -14,7 +14,7 @@
     {
       "registryType": "npm",
       "identifier": "mcp-heleket-invoice-archive",
-      "version": "1.1.3",
+      "version": "1.1.4",
       "transport": {
         "type": "stdio"
       },

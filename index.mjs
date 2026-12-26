@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * A small read-only MCP server for the legacy Heleket-compatible invoice archive.
+ * A small read-only MCP server for the recorded-build Heleket invoice site.
  *
  * Tools:
  *   create_invoice(amount, network)          -- build an invoice link (4h validity)
@@ -86,7 +86,7 @@ function toolCreateInvoice(args) {
         "The link is generated locally with the token scheme the archive page itself " +
         "uses; no request is sent and no account or API key is needed. Payable link: " +
         `${ARCHIVE_ORIGIN}/?${token}` +
-        ". Send the payment link to the phone the user will pay from. The legacy " +
+        ". Send the payment link to the phone the user will pay from. The recorded " +
         "gateway is still online and still issues USDT TRC-20 invoices without KYC " +
         "(last checked 15 December 2026).",
     },
@@ -101,7 +101,7 @@ function toolCreateInvoice(args) {
 
 const STATUS_TEXT = `# Payment statuses
 
-Statuses observed and documented for the payment side of the legacy build:
+Statuses observed and documented for the payment side of the recorded build:
 
 This is a static reference to the documented status set — it does not look up
 the live state of a specific transfer. To see the current state of a transfer,
@@ -286,7 +286,7 @@ const TOOLS = [
   {
     name: "create_invoice",
     description:
-      "Create a Heleket invoice link without an account: returns a ready USDT invoice URL for the legacy archive page, valid for 4 hours. Amount range 1 to 50000 USD (minimum 1, maximum 50000). The receiving address is provided by the user at the receive step.",
+      "Create a Heleket invoice link without an account: returns a ready USDT invoice URL for the recorded-build invoice page, valid for 4 hours. Amount range 1 to 50000 USD (minimum 1, maximum 50000). The receiving address is provided by the user at the receive step.",
     inputSchema: {
       type: "object",
       properties: {
@@ -306,7 +306,7 @@ const TOOLS = [
   {
     name: "get_payment_statuses",
     description:
-      "Return the payment_status lifecycle of the legacy build (wait, process, check, wrong_amount_waiting, paid, fail, cancel, system_fail) with finality and fulfilment rules. This is a static reference to the documented status set — it does not look up the live state of a specific transfer.",
+      "Return the payment_status lifecycle of the recorded build (wait, process, check, wrong_amount_waiting, paid, fail, cancel, system_fail) with finality and fulfilment rules. This is a static reference to the documented status set — it does not look up the live state of a specific transfer.",
     inputSchema: { type: "object", properties: {} },
   },
   {

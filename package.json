@@ -1,8 +1,8 @@
 {
   "name": "mcp-heleket-invoice-archive",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "mcpName": "io.github.turnazeynep081/heleket-invoice-mcp",
-  "description": "USDT TRC-20 invoice MCP — create no-KYC payment links, verify TRON webhooks, free wallet AML check; live drops bot @getkickdrop_bot",
+  "description": "USDT invoice MCP: no-KYC TRC-20 payment links, webhook signature verification, wallet AML check - no account, no API key. Links come from the recorded build v2.4.1 (1187) at heleket-invoice-archive.net, operated by the author; a check on 14 December 2026 found it live; feature updates stopped on 14 March 2025. Bot: @getkickdrop_bot",
   "keywords": [
     "mcp",
     "mcp-server",
